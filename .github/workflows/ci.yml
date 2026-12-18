@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run allowlist tests
+        run: node extensions/workflow-bg/allowlist.test.ts
+      - name: Run flavors tests
+        run: node extensions/workflow-bg/flavors.test.mjs
+      - name: Run meta-parser tests
+        run: node extensions/workflow-bg/runtime/meta-parser.test.ts
+      - name: Run limits tests
+        run: node extensions/workflow-bg/limits.test.mjs
+      - name: Check publish package contents
+        run: npm pack --dry-run

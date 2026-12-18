@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="680" viewBox="0 0 1040 680" role="img" aria-label="parallel-research workflow flowchart">
+  <rect x="0" y="0" width="1040" height="680" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+      .decision { fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; }
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; fill: #334155; }
+      .small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #475569; }
+      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke: #94a3b8; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+      .header { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <text x="30" y="44" class="header">parallel-research workflow</text>
+  <text x="30" y="68" class="sub">Fan-out research: one agent per question in parallel, then one synthesis with sources. Shipped example: workflows/parallel-research.js</text>
+
+  <!-- Input -->
+  <rect x="270" y="96" width="500" height="58" class="box" fill="#eef2ff"/>
+  <text x="290" y="122" class="title">questions[] (required), synthesisRole?</text>
+  <text x="290" y="143" class="small">array of { role?, question } or strings; JSON string accepted</text>
+  <line x1="520" y1="154" x2="520" y2="186" class="edge"/>
+
+  <!-- Condition -->
+  <polygon points="318,190 722,190 750,219 722,248 318,248 290,219" class="decision"/>
+  <text x="330" y="213" class="title">validate questions[]</text>
+  <text x="330" y="232" class="small">non-empty array; each question a non-empty string</text>
+  <line x1="750" y1="219" x2="806" y2="219" class="dashed"/>
+  <text x="760" y="211" class="label">invalid</text>
+  <rect x="810" y="192" width="190" height="54" class="box" fill="#fef2f2"/>
+  <text x="826" y="216" class="title">throw error</text>
+  <text x="826" y="235" class="small">no run starts</text>
+  <line x1="520" y1="248" x2="520" y2="280" class="edge"/>
+  <text x="530" y="270" class="label">yes</text>
+
+  <!-- Parallel fork -->
+  <rect x="80" y="284" width="880" height="156" class="box" fill="#f8fafc"/>
+  <text x="100" y="312" class="title">parallel: one research agent per question (all at once; run concurrency default 4)</text>
+  <rect x="110" y="332" width="350" height="86" class="box" fill="#ffffff"/>
+  <text x="128" y="358" class="title">research 1</text>
+  <text x="128" y="380" class="small">role: item.role or code-search</text>
+  <text x="128" y="400" class="small">returns answer + sources</text>
+  <text x="494" y="378" class="title">...</text>
+  <rect x="580" y="332" width="350" height="86" class="box" fill="#ffffff"/>
+  <text x="598" y="358" class="title">research N</text>
+  <text x="598" y="380" class="small">role: item.role or code-search</text>
+  <text x="598" y="400" class="small">returns answer + sources</text>
+  <line x1="520" y1="440" x2="520" y2="484" class="edge"/>
+  <text x="530" y="468" class="label">join: parts[]</text>
+
+  <!-- Synthesis -->
+  <rect x="270" y="488" width="500" height="62" class="box" fill="#fff7ed"/>
+  <text x="290" y="514" class="title">synthesis agent [synthesisRole?]</text>
+  <text x="290" y="535" class="small">combines parts[] into one answer + sources (structured output)</text>
+  <line x1="770" y1="519" x2="806" y2="519" class="dashed"/>
+  <text x="778" y="511" class="label">null</text>
+  <rect x="810" y="492" width="190" height="54" class="box" fill="#fef2f2"/>
+  <text x="826" y="515" class="title">return failed</text>
+  <text x="826" y="534" class="small">sources [], parts kept</text>
+  <line x1="520" y1="550" x2="520" y2="592" class="edge"/>
+
+  <!-- Output -->
+  <rect x="270" y="596" width="500" height="52" class="box" fill="#eef2ff"/>
+  <text x="290" y="620" class="title">return { answer, sources, parts }</text>
+  <text x="290" y="639" class="small">answer + sources, plus raw research parts[]</text>
+  <text x="40" y="640" class="label">setup: read-only; may share cwd</text>
+</svg>

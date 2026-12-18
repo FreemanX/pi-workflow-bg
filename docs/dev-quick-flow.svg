@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1160" viewBox="0 0 1080 1160" role="img" aria-label="dev-quick workflow flowchart">
+  <rect x="0" y="0" width="1080" height="1160" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+      .decision { fill: #fffbeb; stroke: #b45309; stroke-width: 1.5; }
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; fill: #334155; }
+      .small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #475569; }
+      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke: #94a3b8; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+      .header { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <text x="30" y="44" class="header">dev-quick workflow</text>
+  <text x="30" y="68" class="sub">Small change loop: one coder pass, review-and-test checker, at most one fix round. Shipped example: workflows/dev-quick.js</text>
+
+  <!-- Input -->
+  <rect x="240" y="96" width="520" height="58" class="box" fill="#eef2ff"/>
+  <text x="258" y="122" class="title">task* (string), flavor?, models?</text>
+  <text x="258" y="143" class="small">cwd = worktree for the change; returns { state, rounds, change, ... }</text>
+  <line x1="500" y1="154" x2="500" y2="186" class="edge"/>
+
+  <!-- Coder r1 -->
+  <rect x="240" y="190" width="520" height="66" class="box" fill="#f0fdf4"/>
+  <text x="258" y="216" class="title">1 coder r1 [coder]</text>
+  <text x="258" y="237" class="small">implement the smallest complete change; commit locally</text>
+  <text x="258" y="252" class="small">status blocked / plan returns blocked</text>
+  <line x1="760" y1="223" x2="814" y2="223" class="dashed"/>
+  <text x="768" y="215" class="label">blocked / plan</text>
+  <rect x="820" y="196" width="230" height="54" class="box" fill="#fef2f2"/>
+  <text x="836" y="219" class="title">return blocked</text>
+  <text x="836" y="238" class="small">no fold; commits stay local</text>
+  <line x1="500" y1="256" x2="500" y2="288" class="edge"/>
+
+  <!-- Checker plan -->
+  <rect x="240" y="292" width="520" height="66" class="box" fill="#f0fdf4"/>
+  <text x="258" y="318" class="title">2 checker plan [tester]</text>
+  <text x="258" y="339" class="small">review diff against task; choose test mode</text>
+  <text x="258" y="354" class="small">mode: none | self (tester edits &lt;20 lines) | drafter</text>
+  <line x1="500" y1="358" x2="500" y2="380" class="edge"/>
+
+  <!-- Condition: test mode -->
+  <polygon points="332,384 668,384 700,416 668,448 332,448 300,416" class="decision"/>
+  <text x="342" y="410" class="title">&lt; test mode? &gt;</text>
+  <text x="342" y="431" class="small">none | self | drafter</text>
+
+  <!-- Branches from test mode -->
+  <line x1="500" y1="448" x2="500" y2="488" class="edge"/>
+  <text x="510" y="472" class="label">drafter</text>
+  <path d="M 700 416 L 790 416 L 790 626 L 764 626" class="edge"/>
+  <text x="706" y="408" class="label">self</text>
+  <path d="M 300 416 L 190 416 L 190 712 L 236 712" class="edge"/>
+  <text x="198" y="408" class="label">none, no cmds</text>
+
+  <!-- Drafter -->
+  <rect x="240" y="492" width="520" height="64" class="box" fill="#f8fafc"/>
+  <text x="258" y="518" class="title">3 drafter [test-drafter] (only mode drafter)</text>
+  <text x="258" y="539" class="small">write tests per spec; commit test files; max 2 passes/round</text>
+  <line x1="500" y1="556" x2="500" y2="590" class="edge"/>
+
+  <!-- Runner -->
+  <rect x="240" y="594" width="520" height="64" class="box" fill="#f8fafc"/>
+  <text x="258" y="620" class="title">4 runner [test-runner] (skip for mode none, no cmds)</text>
+  <text x="258" y="641" class="small">run commands under timeouts; logs /tmp/wfbg-&lt;key&gt;/round&lt;N&gt;/</text>
+  <line x1="500" y1="658" x2="500" y2="692" class="edge"/>
+
+  <!-- Judge -->
+  <rect x="240" y="696" width="520" height="66" class="box" fill="#f0fdf4"/>
+  <text x="258" y="722" class="title">5 checker judge [tester]</text>
+  <text x="258" y="743" class="small">verdict, findings, tests_passed, needs_drafter gaps</text>
+  <text x="258" y="758" class="small">open gaps and fewer than 2 drafter passes -&gt; back to 3</text>
+  <line x1="500" y1="762" x2="500" y2="796" class="edge"/>
+
+  <!-- Drafter loop -->
+  <path d="M 240 744 L 120 744 L 120 524 L 236 524" class="edge"/>
+  <text x="132" y="630" class="label">gaps, &lt;2 passes</text>
+
+  <!-- Condition: approve -->
+  <polygon points="314,800 686,800 720,834 686,868 314,868 280,834" class="decision"/>
+  <text x="326" y="829" class="title">&lt; approve? &gt;</text>
+  <text x="326" y="850" class="small">verdict approve, no open findings, tests pass</text>
+  <line x1="720" y1="834" x2="816" y2="834" class="dashed"/>
+  <text x="732" y="826" class="label">yes</text>
+  <rect x="820" y="807" width="230" height="54" class="box" fill="#f0fdf4"/>
+  <text x="836" y="830" class="title">return approved</text>
+  <text x="836" y="849" class="small">finish: fold commits once</text>
+  <line x1="500" y1="868" x2="500" y2="902" class="edge"/>
+  <text x="510" y="890" class="label">no</text>
+
+  <!-- Condition: first round -->
+  <polygon points="314,906 686,906 720,940 686,974 314,974 280,940" class="decision"/>
+  <text x="326" y="935" class="title">&lt; first round? &gt;</text>
+  <text x="326" y="956" class="small">round 1 -&gt; coder r2; round 2 -&gt; exit</text>
+  <line x1="720" y1="940" x2="816" y2="940" class="dashed"/>
+  <text x="732" y="932" class="label">no</text>
+  <rect x="820" y="913" width="230" height="54" class="box" fill="#fff7ed"/>
+  <text x="836" y="936" class="title">return changes_remaining</text>
+  <text x="836" y="955" class="small">findings listed in result</text>
+  <line x1="500" y1="974" x2="500" y2="1014" class="edge"/>
+  <text x="510" y="998" class="label">yes (round 1)</text>
+
+  <!-- Coder r2 -->
+  <rect x="240" y="1018" width="520" height="66" class="box" fill="#f0fdf4"/>
+  <text x="258" y="1044" class="title">6 coder r2 [coder]</text>
+  <text x="258" y="1065" class="small">fix findings; keep checker test commit separate; commit locally</text>
+  <text x="258" y="1080" class="small">blocked / plan -&gt; return blocked; null -&gt; return agent_failed</text>
+
+  <!-- Round 2 loop back to checker plan -->
+  <path d="M 240 1051 L 50 1051 L 50 325 L 236 325" class="edge"/>
+  <text x="62" y="350" class="label">round 2 enters</text>
+  <text x="62" y="366" class="label">same checker session</text>
+
+  <!-- Bottom note -->
+  <text x="240" y="1122" class="small">Any null agent result returns agent_failed with the failing step name.</text>
+  <text x="240" y="1139" class="small">Finish folds coder and test commits into one commit on the feature branch.</text>
+</svg>

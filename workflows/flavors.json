@@ -1,0 +1,86 @@
+{
+  "_note": "TEMPLATE: fill in your own models at install. Each tier is {\"model\": \"<provider>/<model id>\", \"effort\": \"<thinking level>\"}; effort is optional (absent = the engine default). __WORKFLOW_BG_DEFAULT__ means the engine default: PI_WORKFLOW_BG_MODEL when set, else the current session model. Flavors map each step to a tier; high-stakes runs need your approval.",
+  "defaultFlavor": "default",
+  "approvalFlavors": [
+    "high-stakes"
+  ],
+  "tiers": {
+    "coder": {
+      "mid": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "top": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "default": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      }
+    },
+    "reviewer": {
+      "mid": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "top": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "default": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      }
+    },
+    "tester": {
+      "mid": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "top": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      },
+      "default": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      }
+    },
+    "drafter": {
+      "default": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      }
+    },
+    "runner": {
+      "default": {
+        "model": "__WORKFLOW_BG_DEFAULT__"
+      }
+    }
+  },
+  "steps": {
+    "coder-first": "coder",
+    "coder-retry": "coder",
+    "reviewer": "reviewer",
+    "tester": "tester",
+    "drafter": "drafter",
+    "runner": "runner"
+  },
+  "flavors": {
+    "default": {
+      "coder-first": "default",
+      "coder-retry": "mid",
+      "reviewer": "mid",
+      "tester": "mid",
+      "drafter": "default",
+      "runner": "default"
+    },
+    "high-stakes": {
+      "coder-first": "default",
+      "coder-retry": "top",
+      "reviewer": "top",
+      "tester": "top",
+      "drafter": "default",
+      "runner": "default"
+    },
+    "budget": {
+      "coder-first": "default",
+      "coder-retry": "default",
+      "reviewer": "default",
+      "tester": "default",
+      "drafter": "default",
+      "runner": "default"
+    }
+  }
+}

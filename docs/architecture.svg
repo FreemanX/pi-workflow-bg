@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="workflow-bg architecture diagram">
+  <rect x="0" y="0" width="1120" height="680" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; fill: #334155; }
+      .small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #475569; }
+      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
+      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .header { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <text x="30" y="44" class="header">workflow-bg architecture</text>
+  <text x="30" y="68" class="sub">Pi extension: tools and UI in the main session; runs live in the engine hub; agents run as child pi processes.</text>
+
+  <!-- Column 1: main session -->
+  <rect x="30" y="100" width="280" height="270" class="box" fill="#eef2ff"/>
+  <text x="46" y="130" class="title">Main Pi session (TUI)</text>
+  <text x="46" y="158" class="small">tools: workflow_bg</text>
+  <text x="46" y="178" class="small">       workflow_bg_status</text>
+  <text x="46" y="198" class="small">       workflow_bg_checkin</text>
+  <text x="46" y="218" class="small">       workflow_bg_cancel</text>
+  <text x="46" y="246" class="small">commands:</text>
+  <text x="46" y="266" class="small">  /wfbg, /wfbg-usage</text>
+  <text x="46" y="286" class="small">  /wfbg-templates, /wfbg-template</text>
+  <text x="46" y="316" class="small">hooks: session_start,</text>
+  <text x="46" y="336" class="small">  tool_call, resources_discover</text>
+  <text x="46" y="356" class="label">follow-up results arrive here</text>
+
+  <!-- Column 2: extension core -->
+  <rect x="380" y="100" width="340" height="430" class="box" fill="#f0fdf4"/>
+  <text x="400" y="130" class="title">extensions/workflow-bg</text>
+
+  <rect x="400" y="150" width="300" height="80" class="box" fill="#ffffff"/>
+  <text x="414" y="176" class="small">index.ts   tools, commands, hooks</text>
+  <text x="414" y="196" class="small">engine.ts  process-wide Hub</text>
+  <text x="414" y="216" class="small">panel.ts   live progress widget</text>
+
+  <rect x="400" y="250" width="300" height="106" class="box" fill="#ffffff"/>
+  <text x="414" y="276" class="small">roles.ts    &lt;agentDir&gt;/subagents/*.md</text>
+  <text x="414" y="296" class="small">templates.ts &lt;agentDir&gt;/workflows/*.js</text>
+  <text x="414" y="316" class="small">flavors.mjs flavors.json + args</text>
+  <text x="414" y="336" class="small">allowlist.ts children.json filter</text>
+
+  <rect x="400" y="376" width="300" height="136" class="box" fill="#ffffff"/>
+  <text x="414" y="402" class="small">runner.ts  ChildRunner</text>
+  <text x="414" y="422" class="small">- role / sessionKey envelope</text>
+  <text x="414" y="442" class="small">- --no-extensions + allowlist</text>
+  <text x="414" y="462" class="small">- session key locks</text>
+  <text x="414" y="482" class="small">- child-runtime.ts orphan guard</text>
+  <text x="414" y="502" class="small">- usage + context markers</text>
+
+  <!-- Column 3: runtime -->
+  <rect x="790" y="100" width="300" height="196" class="box" fill="#fff7ed"/>
+  <text x="806" y="130" class="title">runtime/ (vendored)</text>
+  <text x="806" y="158" class="small">workflow.ts  VM script engine</text>
+  <text x="806" y="178" class="small">meta-parser.ts  meta check</text>
+  <text x="806" y="198" class="small">rpc-agent.ts  spawn + RPC</text>
+  <text x="806" y="218" class="small">structured-output.ts  schema</text>
+  <text x="806" y="238" class="small">agent.ts  agent runner</text>
+  <text x="806" y="264" class="label">adapted from pi-dynamic-workflows</text>
+  <text x="806" y="282" class="label">(MIT, runtime/LICENSE)</text>
+
+  <!-- Column 3: children -->
+  <rect x="790" y="336" width="300" height="194" class="box" fill="#fef2f2"/>
+  <text x="806" y="366" class="title">Child agents</text>
+  <text x="806" y="394" class="small">pi --mode rpc --no-session</text>
+  <text x="806" y="414" class="small">PI_CHILD_AGENT=1</text>
+  <text x="806" y="434" class="small">--no-extensions -e &lt;allowed&gt;</text>
+  <text x="806" y="454" class="small">-e child-runtime.ts</text>
+  <text x="806" y="474" class="small">--append-system-prompt role body</text>
+  <text x="806" y="500" class="label">never load workflow-bg, so they</text>
+  <text x="806" y="518" class="label">cannot start nested workflows</text>
+
+  <!-- Bottom: outputs -->
+  <rect x="380" y="566" width="710" height="98" class="box" fill="#f8fafc"/>
+  <text x="400" y="594" class="title">Run lifecycle</text>
+  <text x="400" y="618" class="small">max 8 concurrent runs by default (PI_WORKFLOW_BG_MAX_RUNS)</text>
+  <text x="400" y="636" class="small">check-in 30..3000 s | record: ~/.cache/workflow-bg/&lt;runId&gt;.json</text>
+  <text x="400" y="654" class="small">runs survive /reload and session switches | quitting pi cancels running runs</text>
+
+  <!-- Edges -->
+  <line x1="310" y1="190" x2="376" y2="190" class="edge"/>
+  <text x="314" y="180" class="label">call / follow-up</text>
+  <line x1="550" y1="230" x2="550" y2="248" class="edge"/>
+  <text x="560" y="244" class="label">load config</text>
+  <line x1="550" y1="356" x2="550" y2="374" class="edge"/>
+  <text x="560" y="370" class="label">startRun / spawn</text>
+  <line x1="720" y1="430" x2="786" y2="230" class="edge"/>
+  <text x="760" y="322" class="label">runWorkflow</text>
+  <line x1="940" y1="296" x2="940" y2="332" class="edge"/>
+  <text x="950" y="320" class="label">spawn per agent</text>
+  <line x1="790" y1="430" x2="724" y2="474" class="edge"/>
+  <text x="724" y="488" class="label">progress /</text>
+  <text x="724" y="502" class="label">result</text>
+  <line x1="550" y1="512" x2="550" y2="562" class="edge"/>
+</svg>

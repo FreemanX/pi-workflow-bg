@@ -1,0 +1,44 @@
+{
+  "name": "workflow-bg",
+  "version": "1.0.0",
+  "description": "Background workflow engine.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "workflow",
+    "subagents",
+    "background-tasks",
+    "delegation"
+  ],
+  "license": "MIT",
+  "author": "FreemanX",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreemanX/workflow-bg.git"
+  },
+  "homepage": "https://github.com/FreemanX/workflow-bg#readme",
+  "bugs": {
+    "url": "https://github.com/FreemanX/workflow-bg/issues"
+  },
+  "scripts": {
+    "test": "node extensions/workflow-bg/allowlist.test.ts && node extensions/workflow-bg/flavors.test.mjs && node extensions/workflow-bg/runtime/meta-parser.test.ts && node extensions/workflow-bg/limits.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "files": [
+    "extensions/workflow-bg",
+    "workflows/",
+    "!extensions/workflow-bg/*.test.*",
+    "!extensions/workflow-bg/runtime/*.test.*",
+    "docs/"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/workflow-bg/index.ts"
+    ]
+  }
+}

@@ -89,7 +89,7 @@
   <text x="394" y="530" class="small" fill="#065f46">check-in timer</text>
   <text x="394" y="547" class="mono11">every 30..3000 s</text>
   <rect x="720" y="108" width="456" height="190" rx="14" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
-  <text x="738" y="138" class="title">Script runtime - sandboxed VM</text>
+  <text x="738" y="138" class="title">Script runtime - node:vm context</text>
   <text x="738" y="158" class="small">one script per run, compiled before any agent spawns</text>
   <text x="738" y="182" class="small" fill="#d97706">globals</text>
   <rect x="738" y="190" width="64.9" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
@@ -103,9 +103,10 @@
   <rect x="1069.8" y="190" width="51.5" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
   <text x="1078.8" y="206.96" class="mono11">log()</text>
   <text x="738" y="234" class="mono11" fill="#92400e">args  cwd  pick()  runKey()  flavorInfo  console</text>
-  <text x="738" y="258" class="small" fill="#9a3412">deterministic: no imports, no fs, no clock, no randomness</text>
-  <rect x="738" y="268" width="420" height="24" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.2"/>
-  <text x="750" y="285" class="mono11" fill="#92400e">concurrency: 1..16 agents in parallel per run (default 4)</text>
+  <text x="738" y="254" class="small" fill="#9a3412">deterministic: no imports, no fs, no clock, no randomness</text>
+  <text x="738" y="272" class="small" fill="#9a3412">globals isolated for determinism - not a security boundary</text>
+  <rect x="738" y="278" width="420" height="24" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="750" y="295" class="mono11" fill="#92400e">concurrency: 1..16 agents in parallel per run (default 4)</text>
   <rect x="720" y="328" width="456" height="276" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="8 6"/>
   <text x="738" y="358" class="title">Child agents - separate OS processes</text>
   <text x="738" y="378" class="mono11" fill="#991b1b">pi --mode rpc --no-session  -  PI_CHILD_AGENT=1</text>
@@ -175,7 +176,7 @@
   <rect x="133.5" y="812" width="12" height="12" rx="3" fill="#059669"/>
   <text x="151.5" y="822" class="small">engine hub</text>
   <rect x="227" y="812" width="12" height="12" rx="3" fill="#d97706"/>
-  <text x="245" y="822" class="small">VM runtime</text>
+  <text x="245" y="822" class="small">vm context</text>
   <rect x="320.5" y="812" width="12" height="12" rx="3" fill="#dc2626"/>
   <text x="338.5" y="822" class="small">child process</text>
   <line x1="560" y1="818" x2="592" y2="818" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>

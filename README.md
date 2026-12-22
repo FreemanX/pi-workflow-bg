@@ -221,7 +221,7 @@ Entries are relative to `agentDir` (or absolute) and resolve through each packag
 
 ![pi-workflow-bg architecture](docs/architecture.svg)
 
-Reading the diagram: blue is the main session process, green is the engine hub (process-wide state that survives `/reload`), orange is the per-run VM sandbox, and the red dashed box is the child processes, each a separate `pi` process that streams telemetry back and can never start a workflow of its own.
+Reading the diagram: blue is the main session process, green is the engine hub (process-wide state that survives `/reload`), orange is the per-run `node:vm` context, and the red dashed box is the child processes, each a separate `pi` process that streams telemetry back and can never start a workflow of its own.
 
 The extension is split into a thin session layer, a process-wide engine, and isolated child agents.
 
@@ -229,7 +229,7 @@ The extension is split into a thin session layer, a process-wide engine, and iso
 
 - **Session layer (`index.ts`, `panel.ts`)**: registers the four tools, commands, and hooks. It renders the live progress panel and delivers follow-up results into the main session. The TUI panel is the only UI-specific part; tools also work in headless and RPC modes.
 - **Engine layer (`engine.ts`)**: keeps the run registry in process-wide state under a `Symbol.for` key, so active runs survive `/reload` and session switches. `startRun` validates the request, enforces the concurrent-run cap, registers the run, and hands the script to the runtime. Every finished run writes a full JSON record to `~/.cache/pi-workflow-bg/<runId>.json`.
-- **Runtime (`runtime/`)**: a sandboxed VM executes workflow scripts deterministically. `agent()` calls are limited by the run concurrency cap, run in parallel via `parallel()`, or chained with `pipeline()`. Scripts have no imports, `require`, `fs`, clock, or randomness.
+- **Runtime (`runtime/`)**: a `node:vm` context executes workflow scripts deterministically. Only the workflow API is injected, and `Date`, `Math.random` and `performance` are replaced with throwing stubs, so scripts have no imports, `require`, `fs`, clock, or randomness. This isolates globals and enforces determinism; it is not a security boundary (Node documents `node:vm` as unsuitable for running untrusted code, and pi's Bun runtime does not give `createContext` a separate realm), so run only scripts you would run as code. `agent()` calls are limited by the run concurrency cap, run in parallel via `parallel()`, or chained with `pipeline()`.
 - **Child runner (`runner.ts`)**: spawns each agent as a separate `pi --mode rpc --no-session` process with `PI_CHILD_AGENT=1`. It applies the role and `sessionKey` envelope, loads only allowlisted extensions from `children.json`, and reports usage and context markers back to the engine (which also records child usage into Pi's session ledger via `pi.appendUsage`).
 - **Isolation**: children never load `pi-workflow-bg` itself, and the extension also refuses to run inside a child (`PI_CHILD_AGENT=1`). A workflow therefore cannot start nested workflows. Child access is further filtered in `allowlist.ts`.
 - **Configuration (`roles.ts`, `templates.ts`, `flavors.mjs`, `allowlist.ts`, `limits.mjs`)**: roles, templates, flavors, and limits are read fresh from the agent directory or environment on each call, so edits apply without `/reload`.

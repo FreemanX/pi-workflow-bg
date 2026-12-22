@@ -1,4 +1,4 @@
-// workflow-bg runner: the ChildRunner that shapes every workflow child process.
+// pi-workflow-bg runner: the ChildRunner that shapes every workflow child process.
 //
 // ChildRunner extends the runtime's RpcWorkflowAgent (./runtime) with real method
 // overrides (the base marks buildArgs/progressFor protected for exactly this): run() strips the
@@ -31,7 +31,7 @@ import {
 const CHILD_RUNTIME = fileURLToPath(new URL("./child-runtime.ts", import.meta.url));
 
 /** Constant system-prompt line appended to every workflow child so it knows it cannot prompt the user. */
-export const WORKFLOW_CHILD_LINE = "You are a workflow child started by workflow-bg: you cannot ask the user; report blocked instead.";
+export const WORKFLOW_CHILD_LINE = "You are a workflow child started by pi-workflow-bg: you cannot ask the user; report blocked instead.";
 
 /**
  * Marker prefix for per-turn token usage smuggled through the progress channel.
@@ -217,7 +217,7 @@ class ChildRunner extends RpcWorkflowAgent {
       }
       for (const ext of role.extensions ?? []) {
         if (!existsSync(ext)) throw new Error(`role "${roleName}": extension not found: ${ext}`);
-        if (isWorkflowBgPath(ext)) throw new Error(`role "${roleName}": workflow-bg cannot load in a workflow child: ${ext}`);
+        if (isWorkflowBgPath(ext)) throw new Error(`role "${roleName}": pi-workflow-bg cannot load in a workflow child: ${ext}`);
         args.push("-e", ext);
       }
     }

@@ -1,4 +1,4 @@
-// workflow-bg roles: typed agents for workflow children.
+// pi-workflow-bg roles: typed agents for workflow children.
 //
 // Role files live in <agentDir>/subagents/*.md (front matter + body, like skills) and are read
 // fresh on every call, so edits apply without /reload. The main agent sees only name +

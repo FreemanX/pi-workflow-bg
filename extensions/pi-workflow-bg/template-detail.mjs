@@ -1,4 +1,4 @@
-// workflow-bg template detail: FLOW extraction, the /wfbg-templates <name> detail
+// pi-workflow-bg template detail: FLOW extraction, the /wfbg-templates <name> detail
 // report, and the unknown-name message.
 //
 // Pure logic shared by templates.ts (extractFlow feeds parseTemplate's flow field)

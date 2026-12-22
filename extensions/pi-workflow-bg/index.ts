@@ -1,4 +1,4 @@
-// workflow-bg runtime (the extension default export): the sink, session_start/shutdown hooks, tool_call
+// pi-workflow-bg runtime (the extension default export): the sink, session_start/shutdown hooks, tool_call
 // hook (workflow_bg agent model/effort defaults), the /wfbg command, and the four
 // workflow_bg* tools. Run lifecycle and hub state live in engine.ts, panel rendering in panel.ts.
 // Child isolation: children load child-runtime.ts directly via `-e` (never this file), get
@@ -60,16 +60,16 @@ export default function workflowBg(pi: ExtensionAPI) {
     const want = visibleRuns().length > 0;
     if (want && !widgetOn) {
       widgetOn = true;
-      uiCtx.ui.setWidget("workflow-bg", (tui: any, theme: any) => {
+      uiCtx.ui.setWidget("pi-workflow-bg", (tui: any, theme: any) => {
         const timer = setInterval(() => {
-          if (visibleRuns().length === 0) { widgetOn = false; uiCtx?.ui.setWidget("workflow-bg", undefined); return; }
+          if (visibleRuns().length === 0) { widgetOn = false; uiCtx?.ui.setWidget("pi-workflow-bg", undefined); return; }
           tui.requestRender();
         }, 1000);
         return { render: (width: number) => renderPanel(width, theme, { expanded, sessionId, uiCwd: uiCtx?.cwd }), invalidate: () => {}, dispose: () => clearInterval(timer) };
       });
     } else if (!want && widgetOn) {
       widgetOn = false;
-      uiCtx.ui.setWidget("workflow-bg", undefined);
+      uiCtx.ui.setWidget("pi-workflow-bg", undefined);
     }
   }
 
@@ -95,7 +95,7 @@ export default function workflowBg(pi: ExtensionAPI) {
       const sub = (_args ?? "").trim();
       if (!sub) {
         expanded = !expanded;
-        ctx.ui.notify(`workflow-bg panel: ${expanded ? "expanded" : "compact"}`, "info");
+        ctx.ui.notify(`pi-workflow-bg panel: ${expanded ? "expanded" : "compact"}`, "info");
         return;
       }
       if (sub === "template-list" || sub.startsWith("template-list ")) {
@@ -134,7 +134,7 @@ export default function workflowBg(pi: ExtensionAPI) {
     },
   });
 
-  // The workflow-bg skill (how to delegate well): discovered in every session where this
+  // The pi-workflow-bg skill (how to delegate well): discovered in every session where this
   // extension loads, including RPC/print hosts that inspect package skills. This hook is the
   // ONLY way the skill loads: package.json declares no pi.skills, because package skills load even
   // under --no-extensions and would reach every workflow child. Children never load this extension
@@ -142,13 +142,13 @@ export default function workflowBg(pi: ExtensionAPI) {
   // the PI_CHILD_AGENT guard is defense in depth.
   pi.on("resources_discover", () => {
     if (process.env.PI_CHILD_AGENT === "1") return undefined;
-    return { skillPaths: [join(dirname(fileURLToPath(import.meta.url)), "skill", "workflow-bg", "SKILL.md")] };
+    return { skillPaths: [join(dirname(fileURLToPath(import.meta.url)), "skill", "pi-workflow-bg", "SKILL.md")] };
   });
 
   pi.on("session_start", (_e, ctx) => {
     uiCtx = ctx;
     sessionId = ctx.sessionManager.getSessionId();
-    // Children never run workflows: they load no workflow-bg extension (allowlist.ts) and the
+    // Children never run workflows: they load no pi-workflow-bg extension (allowlist.ts) and the
     // workflow_bg tool refuses PI_CHILD_AGENT=1; this filter is defense in depth. Other modes
     // (TUI, RPC, JSON, print) keep the tools, so wait:true works in headless sessions too.
     if (process.env.PI_CHILD_AGENT === "1") pi.setActiveTools(pi.getActiveTools().filter((t) => !t.startsWith("workflow_bg")));
@@ -159,7 +159,7 @@ export default function workflowBg(pi: ExtensionAPI) {
 
   pi.on("session_shutdown", (e) => {
     if (hub.sink === sink) hub.sink = undefined;
-    if (widgetOn) { widgetOn = false; uiCtx?.ui.setWidget("workflow-bg", undefined); }
+    if (widgetOn) { widgetOn = false; uiCtx?.ui.setWidget("pi-workflow-bg", undefined); }
     // Only quitting ends the process; reload and session switches keep runs going for the next runtime.
     if (e.reason === "quit") for (const r of hub.runs.values()) if (r.state === "running") r.abort.abort();
   });
@@ -207,10 +207,10 @@ export default function workflowBg(pi: ExtensionAPI) {
       SCRIPT_FORMAT + "\nBackground by default: returns a run id at once; the result arrives as a follow-up. " +
       "With wait:true it waits at most checkin_seconds (default 120s). " +
       `Up to ${DEFAULT_MAX_CONCURRENT_RUNS} runs at once by default (PI_WORKFLOW_BG_MAX_RUNS changes the limit); runs survive /reload. ` +
-      "How to use it well (shapes, briefs, worktrees, deadlines, recipes): read the workflow-bg skill.",
+      "How to use it well (shapes, briefs, worktrees, deadlines, recipes): read the pi-workflow-bg skill.",
     promptSnippet: "workflow_bg: delegate to other agents (background follow-up, or wait:true for the result now)",
     promptGuidelines: [
-      "Before delegating with workflow_bg, read the workflow-bg skill (/skill:workflow-bg).",
+      "Before delegating with workflow_bg, read the pi-workflow-bg skill (/skill:pi-workflow-bg).",
       "With workflow_bg, give each writing run its own git worktree cwd (one writing agent per worktree).",
       "Don't poll workflow_bg runs: results and check-in notices arrive by themselves; end your turn, and if a check-in shows no progress you can explain, cancel with workflow_bg_cancel and relaunch with a tighter brief.",
       "For workflow_bg templates that support flavors, omit flavor for the default; never pick high-stakes unless the user asks (the human is prompted to approve).",
@@ -260,7 +260,7 @@ export default function workflowBg(pi: ExtensionAPI) {
       on_agent_failure: Type.Optional(Type.Union([Type.Literal("stop"), Type.Literal("continue")], {
         description:
           'On an agent error or timeout: "stop" (default) stops the run at once and reports the failure plus completed outputs; ' +
-          '"continue" lets the run continue with null for the failed agent and sends a workflow-bg-agent-failed follow-up.',
+          '"continue" lets the run continue with null for the failed agent and sends a pi-workflow-bg-agent-failed follow-up.',
       })),
     }),
     async execute(_id: string, params: any, _signal: AbortSignal, _onUpdate: unknown, ctx: any) {

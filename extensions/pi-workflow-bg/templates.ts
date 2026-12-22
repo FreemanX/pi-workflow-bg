@@ -1,4 +1,4 @@
-// workflow-bg templates: named workflow scripts for workflow children.
+// pi-workflow-bg templates: named workflow scripts for workflow children.
 //
 // Template files live in <agentDir>/workflows/*.js and are read fresh on every call, so edits apply without
 // /reload. The main agent sees only name + description + args (the catalog); never bodies.

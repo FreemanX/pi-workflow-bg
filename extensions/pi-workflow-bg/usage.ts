@@ -1,4 +1,4 @@
-// workflow-bg usage: builds the /wfbg-usage report, a Markdown table of the current session's runs
+// pi-workflow-bg usage: builds the /wfbg-usage report, a Markdown table of the current session's runs
 // (finished runs from their record files, plus this session's hub runs in any state: the hub is at
 // least as fresh as the records) with per-run and total tokens.
 import { readdirSync, readFileSync, statSync } from "node:fs";

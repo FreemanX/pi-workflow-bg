@@ -1,10 +1,10 @@
-# workflow-bg
+# pi-workflow-bg
 
 A background workflow engine for the Pi coding agent. It runs multi-step child-agent workflows out of process while you keep working, and brings each result back to the main session as a follow-up message.
 
 ## What it does
 
-`workflow-bg` lets you hand longer, multi-step agent work to background workflows and keep using your Pi session. You start a workflow, keep working, and get the result back as a follow-up message.
+`pi-workflow-bg` lets you hand longer, multi-step agent work to background workflows and keep using your Pi session. You start a workflow, keep working, and get the result back as a follow-up message.
 
 - **Start workflows in three shapes:** a single `agent`, a named `template`, or a JavaScript `script` / `script_file`. `workflow_bg` returns a run id immediately.
 - **Control and inspect runs with four tools:**
@@ -13,17 +13,17 @@ A background workflow engine for the Pi coding agent. It runs multi-step child-a
   - **`workflow_bg_checkin`** changes the periodic check-in interval of a running workflow.
   - **`workflow_bg_cancel`** cancels a run and kills its child agents.
 - **Watch progress live:** a progress panel above the editor shows each visible run and its agents while runs are active. The `/wfbg` command toggles the panel between expanded and compact.
-- **Get results back:** background runs deliver their result as a follow-up message; `wait: true` waits in the same call for a bounded time. Every finished run also writes a full JSON record to `~/.cache/workflow-bg/<runId>.json`.
+- **Get results back:** background runs deliver their result as a follow-up message; `wait: true` waits in the same call for a bounded time. Every finished run also writes a full JSON record to `~/.cache/pi-workflow-bg/<runId>.json`.
 - **Runs survive session changes:** the run engine lives in process-wide state, so runs survive `/reload` and session switches (`/new`, `/resume`, `/fork`). Quitting Pi cancels running workflows. Up to 8 runs can be active at once by default; set `PI_WORKFLOW_BG_MAX_RUNS` to change the cap.
-- **Bundled delegation skill:** the `workflow-bg` skill covers when to delegate, choosing a shape, writing briefs, worktrees, deadline handling and verifying results.
+- **Bundled delegation skill:** the `pi-workflow-bg` skill covers when to delegate, choosing a shape, writing briefs, worktrees, deadline handling and verifying results.
 
 ## Install
 
 ```sh
-pi install git:github.com/FreemanX/workflow-bg
+pi install git:github.com/FreemanX/pi-workflow-bg
 ```
 
-The `pi` manifest registers the extension at `./extensions/workflow-bg/index.ts`. The workflow-bg skill is discovered by the extension (`extensions/workflow-bg/skill/workflow-bg/SKILL.md`). This is a Pi package: other agent harnesses do not load Pi extensions or this skill, and there is no separate skill package to install.
+The `pi` manifest registers the extension at `./extensions/pi-workflow-bg/index.ts`. The `pi-workflow-bg` skill is discovered by the extension (`extensions/pi-workflow-bg/skill/pi-workflow-bg/SKILL.md`). This is a Pi package: other agent harnesses do not load Pi extensions or this skill, and there is no separate skill package to install.
 
 ## Usage
 
@@ -124,7 +124,7 @@ The bundled skill explains the shapes, briefs, worktrees and recipes in more dep
 
 ### Skill
 
-`extensions/workflow-bg/skill/workflow-bg/SKILL.md` is registered by the extension. It covers when to delegate, choosing between `agent`, template and script, writing briefs, worktrees, deadline handling and verifying results. References:
+`extensions/pi-workflow-bg/skill/pi-workflow-bg/SKILL.md` is registered by the extension. It covers when to delegate, choosing between `agent`, template and script, writing briefs, worktrees, deadline handling and verifying results. References:
 
 - `references/recipes.md` - step-by-step calls for implement-with-review, quick changes, plan-then-build, parallel features, research fan-out, background helpers, follow-up rounds and batch edits.
 - `references/scripts.md` - the script format, globals and patterns.
@@ -202,9 +202,9 @@ Each template is a workflow script whose `meta.name` matches the file name and w
 
 ### Child allowlist (`<agentDir>/workflows/children.json`)
 
-Child processes start with `--no-extensions` and load only extensions listed in `children.json`. The extension reads `<agentDir>/workflows/children.json` when present (so your allowlist survives `pi update`), falling back to the bundled `extensions/workflow-bg/children.json` (empty by default: `{ "extensions": [] }`).
+Child processes start with `--no-extensions` and load only extensions listed in `children.json`. The extension reads `<agentDir>/workflows/children.json` when present (so your allowlist survives `pi update`), falling back to the bundled `extensions/pi-workflow-bg/children.json` (empty by default: `{ "extensions": [] }`).
 
-Entries are relative to `agentDir` (or absolute) and resolve through each package's `pi.extensions` manifest. Missing entries are skipped and reported in the tool result. Paths into `workflow-bg` itself are always dropped, so a child can never start workflows.
+Entries are relative to `agentDir` (or absolute) and resolve through each package's `pi.extensions` manifest. Missing entries are skipped and reported in the tool result. Paths into `pi-workflow-bg` itself are always dropped, so a child can never start workflows.
 
 ### Environment variables
 
@@ -214,33 +214,35 @@ Entries are relative to `agentDir` (or absolute) and resolve through each packag
 | `PI_WORKFLOW_BG_MAX_RUNS` | Maximum number of active workflows at once (a positive integer). Default `8`. An invalid value fails the next launch with a clear error. |
 | `PI_BIN` | Path to the `pi` binary used for child agents. Default `pi`. |
 | `PI_CODING_AGENT_DIR` | Agent directory holding `workflows/`, `subagents/` and `packages/`. Default `~/.pi/agent`. |
-| `WFBG_CACHE_DIR` | Cache directory holding run JSON records, `sessions/`, and `locks/`. Default `~/.cache/workflow-bg`. |
+| `WFBG_CACHE_DIR` | Cache directory holding run JSON records, `sessions/`, and `locks/`. Default `~/.cache/pi-workflow-bg`. |
 | `PI_CHILD_AGENT` | Set to `1` inside children; `workflow_bg` refuses to run when it is `1`. |
 
 ## Design
 
-![workflow-bg architecture](docs/architecture.svg)
+![pi-workflow-bg architecture](docs/architecture.svg)
+
+Reading the diagram: blue is the main session process, green is the engine hub (process-wide state that survives `/reload`), orange is the per-run VM sandbox, and the red dashed box is the child processes, each a separate `pi` process that streams telemetry back and can never start a workflow of its own.
 
 The extension is split into a thin session layer, a process-wide engine, and isolated child agents.
 
 ### Layers
 
 - **Session layer (`index.ts`, `panel.ts`)**: registers the four tools, commands, and hooks. It renders the live progress panel and delivers follow-up results into the main session. The TUI panel is the only UI-specific part; tools also work in headless and RPC modes.
-- **Engine layer (`engine.ts`)**: keeps the run registry in process-wide state under a `Symbol.for` key, so active runs survive `/reload` and session switches. `startRun` validates the request, enforces the concurrent-run cap, registers the run, and hands the script to the runtime. Every finished run writes a full JSON record to `~/.cache/workflow-bg/<runId>.json`.
+- **Engine layer (`engine.ts`)**: keeps the run registry in process-wide state under a `Symbol.for` key, so active runs survive `/reload` and session switches. `startRun` validates the request, enforces the concurrent-run cap, registers the run, and hands the script to the runtime. Every finished run writes a full JSON record to `~/.cache/pi-workflow-bg/<runId>.json`.
 - **Runtime (`runtime/`)**: a sandboxed VM executes workflow scripts deterministically. `agent()` calls are limited by the run concurrency cap, run in parallel via `parallel()`, or chained with `pipeline()`. Scripts have no imports, `require`, `fs`, clock, or randomness.
 - **Child runner (`runner.ts`)**: spawns each agent as a separate `pi --mode rpc --no-session` process with `PI_CHILD_AGENT=1`. It applies the role and `sessionKey` envelope, loads only allowlisted extensions from `children.json`, and reports usage and context markers back to the engine (which also records child usage into Pi's session ledger via `pi.appendUsage`).
-- **Isolation**: children never load `workflow-bg` itself, and the extension also refuses to run inside a child (`PI_CHILD_AGENT=1`). A workflow therefore cannot start nested workflows. Child access is further filtered in `allowlist.ts`.
+- **Isolation**: children never load `pi-workflow-bg` itself, and the extension also refuses to run inside a child (`PI_CHILD_AGENT=1`). A workflow therefore cannot start nested workflows. Child access is further filtered in `allowlist.ts`.
 - **Configuration (`roles.ts`, `templates.ts`, `flavors.mjs`, `allowlist.ts`, `limits.mjs`)**: roles, templates, flavors, and limits are read fresh from the agent directory or environment on each call, so edits apply without `/reload`.
 
 ### Files layout
 
-- `extensions/workflow-bg/index.ts`: extension entry point; tools, commands, hooks, and panel wiring.
-- `extensions/workflow-bg/engine.ts`: process-wide hub, run lifecycle, check-in timers, result records, and follow-up delivery.
-- `extensions/workflow-bg/panel.ts`: pure renderer for the live progress panel.
-- `extensions/workflow-bg/runner.ts`: child process runner, role/sessionKey envelope, extension allowlist, and usage/context marker forwarding.
-- `extensions/workflow-bg/runtime/`: vendored script runtime (VM script engine, meta parser, RPC agent, structured output, agent runner). Adapted from pi-dynamic-workflows (MIT, `runtime/LICENSE`).
-- `extensions/workflow-bg/roles.ts`, `templates.ts`, `flavors.mjs`, `allowlist.ts`, `limits.mjs`, `deadline.mjs`, `context.mjs`, `sessions.mjs`, `usage.ts`, `template-detail.mjs`: configuration, validation, formatting, sessions, and usage helpers.
-- `extensions/workflow-bg/skill/workflow-bg/`: the bundled skill and its references.
+- `extensions/pi-workflow-bg/index.ts`: extension entry point; tools, commands, hooks, and panel wiring.
+- `extensions/pi-workflow-bg/engine.ts`: process-wide hub, run lifecycle, check-in timers, result records, and follow-up delivery.
+- `extensions/pi-workflow-bg/panel.ts`: pure renderer for the live progress panel.
+- `extensions/pi-workflow-bg/runner.ts`: child process runner, role/sessionKey envelope, extension allowlist, and usage/context marker forwarding.
+- `extensions/pi-workflow-bg/runtime/`: vendored script runtime (VM script engine, meta parser, RPC agent, structured output, agent runner). Adapted from pi-dynamic-workflows (MIT, `runtime/LICENSE`).
+- `extensions/pi-workflow-bg/roles.ts`, `templates.ts`, `flavors.mjs`, `allowlist.ts`, `limits.mjs`, `deadline.mjs`, `context.mjs`, `sessions.mjs`, `usage.ts`, `template-detail.mjs`: configuration, validation, formatting, sessions, and usage helpers.
+- `extensions/pi-workflow-bg/skill/pi-workflow-bg/`: the bundled skill and its references.
 - `workflows/`: example template scripts and the `flavors.json` template.
 
 ### Lifecycle and internals
@@ -248,17 +250,17 @@ The extension is split into a thin session layer, a process-wide engine, and iso
 1. `workflow_bg` validates the one shape (`agent`, `template`, or `script`), resolves roles, templates, flavors, and the active-run limit, then registers a run in the hub.
 2. The runtime executes the script in the VM; each `agent()` call becomes a child `pi --mode rpc --no-session` process. Child prompts carry a NUL-delimited role/sessionKey envelope, and progress, usage, and context updates return to the engine as markers over the child RPC session.
 3. While a background run continues, its check-in timer fires follow-ups at `checkin_seconds` intervals; `wait: true` races the run against the same interval and detaches into the background if it is still going. Cancelling aborts the run and kills its children; quitting Pi cancels running runs.
-4. On finish, the engine closes out agents, removes run-owned sessions, writes the full JSON record to `~/.cache/workflow-bg/<runId>.json`, and delivers the summary as a follow-up. Active runs keep their state across `/reload` and session switches.
+4. On finish, the engine closes out agents, removes run-owned sessions, writes the full JSON record to `~/.cache/pi-workflow-bg/<runId>.json`, and delivers the summary as a follow-up. Active runs keep their state across `/reload` and session switches.
 
 Limits: up to 8 active runs by default (configurable with `PI_WORKFLOW_BG_MAX_RUNS`), 1 to 16 parallel agents per run (default 4), check-in and `wait: true` cap of 30 to 3000 seconds (default wait cap 120 seconds), and recent logs capped at 200 entries per run.
 
 ## Credits
 
-The workflow runtime under `extensions/workflow-bg/runtime/` is adapted from pi-dynamic-workflows by michaelliv:
+The workflow runtime under `extensions/pi-workflow-bg/runtime/` is adapted from pi-dynamic-workflows by michaelliv:
 
 - https://github.com/Michaelliv/pi-dynamic-workflows
-- License: MIT (see `extensions/workflow-bg/runtime/LICENSE`)
+- License: MIT (see `extensions/pi-workflow-bg/runtime/LICENSE`)
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The vendored runtime has its own MIT license in `extensions/workflow-bg/runtime/LICENSE`.
+MIT. See [LICENSE](LICENSE). The vendored runtime has its own MIT license in `extensions/pi-workflow-bg/runtime/LICENSE`.

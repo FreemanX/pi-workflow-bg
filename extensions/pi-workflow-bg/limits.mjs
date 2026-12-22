@@ -1,4 +1,4 @@
-// workflow-bg limits: the global cap on concurrently running workflows.
+// pi-workflow-bg limits: the global cap on concurrently running workflows.
 // Single source of truth for the default and the env override; engine.ts resolves it on
 // every startRun, so the env applies without /reload. Plain ESM so tests import it directly.
 

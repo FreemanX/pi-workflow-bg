@@ -1,4 +1,4 @@
-// workflow-bg built-in single-agent template: the one execution path behind
+// pi-workflow-bg built-in single-agent template: the one execution path behind
 // workflow_bg({ agent: {...} }). It is NOT listed in the template catalog (it lives beside
 // index.ts, not in the workflows/ directory). workflow_bg runs it with args = the agent
 // object, so a single-agent call goes through the same engine path as every other run.

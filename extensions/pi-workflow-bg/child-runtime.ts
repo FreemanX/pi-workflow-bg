@@ -1,4 +1,4 @@
-// workflow-bg child-runtime: orphan reaping for workflow children (killToolGroups plus the PI_CHILD_AGENT
+// pi-workflow-bg child-runtime: orphan reaping for workflow children (killToolGroups plus the PI_CHILD_AGENT
 // exit-handler arming). It stays importable on its own and must not import pi or engine code, because children
 // load it directly via `-e`.
 // Portable: the process table comes from `ps`, which exists on macOS (BSD ps) and

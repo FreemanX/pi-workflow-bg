@@ -1,4 +1,4 @@
-// workflow-bg allowlist: resolves children.json entries to absolute child extension files.
+// pi-workflow-bg allowlist: resolves children.json entries to absolute child extension files.
 //
 // children.json lives at <agentDir>/workflows/children.json (falling back to the bundled
 // children.json beside this module) and is read fresh on every call, so edits apply
@@ -93,7 +93,7 @@ function resolvePackageDir(pkgDir: string, entry: string, problems: string[]): s
   return [];
 }
 
-// workflow-bg's own package root (this file is <root>/extensions/workflow-bg/allowlist.ts).
+// pi-workflow-bg's own package root (this file is <root>/extensions/pi-workflow-bg/allowlist.ts).
 const OWN_ROOT = resolve(HERE, "..", "..");
 const real = (p: string): string => {
   try {
@@ -104,7 +104,7 @@ const real = (p: string): string => {
 };
 
 /**
- * True when p lies inside the workflow-bg package. A child must never load workflow-bg:
+ * True when p lies inside the pi-workflow-bg package. A child must never load pi-workflow-bg:
  * without it a child has no workflow_bg tool, so it cannot start workflows of its own.
  * Real paths, so a symlinked install cannot slip past.
  */
@@ -154,7 +154,7 @@ export function resolveChildResources(dir: string = agentDir(), entries: unknown
   }
   const allowed: string[] = [];
   for (const ext of new Set(extensions)) {
-    if (isWorkflowBgPath(ext, ownRoot)) problems.push(`"${ext}": workflow-bg never loads in a workflow child (dropped)`);
+    if (isWorkflowBgPath(ext, ownRoot)) problems.push(`"${ext}": pi-workflow-bg never loads in a workflow child (dropped)`);
     else allowed.push(ext);
   }
   return { extensions: allowed, skills: [], skipped: problems };

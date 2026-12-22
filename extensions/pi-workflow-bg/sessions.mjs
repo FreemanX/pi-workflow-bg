@@ -1,4 +1,4 @@
-// workflow-bg sessions: session-file/lock paths, locks, run cleanup, startup sweep.
+// pi-workflow-bg sessions: session-file/lock paths, locks, run cleanup, startup sweep.
 //
 // Pure logic shared by runner.ts (locks, session files) and engine.ts (run-end cleanup).
 // Plain .mjs so node can run it directly (node 16: no TS syntax, no node: specifiers
@@ -6,7 +6,7 @@
 // from them, so there is no cycle.
 //
 // Layout: <cacheDir>/sessions/*.jsonl and <cacheDir>/locks/*.lock, where cacheDir() defaults
-// to ~/.cache/workflow-bg (the same directory the engine's run records use).
+// to ~/.cache/pi-workflow-bg (the same directory the engine's run records use).
 // WFBG_CACHE_DIR overrides it (tests). Session files live only in this cache dir.
 //
 // Key kinds: explicit user keys (e.g. a coder plan key) live until the 7-day sweep;
@@ -26,7 +26,7 @@ const LOCK_SUFFIX = ".lock";
 export function cacheDir() {
   const override = (process.env.WFBG_CACHE_DIR ?? "").trim();
   if (override !== "") return override;
-  return join(homedir(), ".cache", "workflow-bg");
+  return join(homedir(), ".cache", "pi-workflow-bg");
 }
 
 export const sessionsDir = () => join(cacheDir(), "sessions");
@@ -145,7 +145,7 @@ export function releaseSessionLock(key, log) {
     unlinkSync(lockPath(key));
   } catch (err) {
     if (err?.code === "ENOENT") return; // already gone: not a failure
-    const msg = `workflow-bg: failed to release session lock "${key}": ${err?.message ?? err}`;
+    const msg = `pi-workflow-bg: failed to release session lock "${key}": ${err?.message ?? err}`;
     if (typeof log === "function") {
       try {
         log(msg);
@@ -252,7 +252,7 @@ export function sweepOnce(opts = {}) {
   try {
     sweepSessions(opts);
   } catch (err) {
-    defaultWarn(`workflow-bg: session sweep failed: ${err?.message ?? err}`);
+    defaultWarn(`pi-workflow-bg: session sweep failed: ${err?.message ?? err}`);
   }
   return true;
 }

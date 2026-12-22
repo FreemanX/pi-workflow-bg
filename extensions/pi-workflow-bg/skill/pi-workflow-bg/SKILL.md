@@ -1,5 +1,5 @@
 ---
-name: workflow-bg
+name: pi-workflow-bg
 description: Read this before starting any task big enough to delegate to other agents with the workflow_bg tool - implementing a feature or fix with independent review and tests, planning then building, several independent changes or questions in parallel, broad codebase research, large batch edits, or running a slow command or investigation in the background. Covers whether to delegate, picking the agent/template/script shape and a role, writing the brief, worktrees (one writing agent per worktree), wait vs background, deadlines and stuck runs, sessionKey follow-ups, workflow templates (such as dev-quick and parallel-research), and verifying and merging results. Always read this before acting on a workflow_bg check-in, error, or result. Delegate even when the change looks small if the user asks for independent review, parallel work, or splitting the work up. Not for CI or GitHub Actions workflows, tmux teammates, or shell background jobs.
 ---
 
@@ -115,7 +115,7 @@ questions or multi-file risk.
 - **Failures:** by default one failed agent stops the run with a STOPPED message listing the completed
   outputs. Decide: fix the brief and relaunch, or continue by hand. Pass
   `on_agent_failure: "continue"` only when partial results are fine.
-- The full output of every run is saved at `~/.cache/workflow-bg/<runId>.json`.
+- The full output of every run is saved at `~/.cache/pi-workflow-bg/<runId>.json`.
 
 ## References (read when needed)
 - `references/recipes.md`: step-by-step calls for implement-with-review, small-change, plan-then-build,

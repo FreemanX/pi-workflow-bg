@@ -1,4 +1,4 @@
-// workflow-bg engine: process-wide Hub state (shared across /reload through the Symbol.for key) and the
+// pi-workflow-bg engine: process-wide Hub state (shared across /reload through the Symbol.for key) and the
 // background-run lifecycle — startRun/finish, per-agent notices, deadline timers, notify normalization and
 // result records. It never touches a runtime's pi/ctx, so runs survive /reload and in-process session switches
 // (/new, /resume, /fork); messages produced while no runtime is bound wait in the Hub's outbox.
@@ -118,7 +118,7 @@ export interface Sink { deliver(m: Outbound): void; changed(): void; recordUsage
  * and both touch these objects. Change Hub, Run and AgentRow only additively.
  */
 export interface Hub { runs: Map<string, Run>; outbox: Outbound[]; sink?: Sink }
-export const hub: Hub = ((globalThis as any)[Symbol.for("pi.workflow-bg.hub")] ??= { runs: new Map(), outbox: [] });
+export const hub: Hub = ((globalThis as any)[Symbol.for("pi-workflow-bg.hub")] ??= { runs: new Map(), outbox: [] });
 
 export const isVisible = (r: Run, now = Date.now()) => r.state === "running" || (r.endedAt !== undefined && now - r.endedAt < LINGER_MS);
 export const visibleRuns = () => [...hub.runs.values()].filter((r) => isVisible(r));
@@ -477,7 +477,7 @@ export async function startRun(spec: StartSpec): Promise<{ run: Run; sharing: Ru
           changed();
           return;
         }
-        emit(out(run, "workflow-bg-agent-failed",
+        emit(out(run, "pi-workflow-bg-agent-failed",
           `Workflow ${run.name} [${run.id}]: agent "${e.label}" failed: ${e.error}. ` +
           `The run continues (on_agent_failure: "continue"); the script receives null for it.`));
         if (wantsNotice(run, e.label)) queueAgentNotice(run, e);
@@ -577,7 +577,7 @@ export function finish(run: Run, state: Run["state"], res: any, error?: string) 
       run.settleCompletion?.(false, text);
       return;
     }
-    emit(out(run, "workflow-bg-result", text, { file: run.file, state }));
+    emit(out(run, "pi-workflow-bg-result", text, { file: run.file, state }));
     return;
   }
   const { value: deduped, replaced } = dedupe(res?.result ?? { error }, run.delivered ?? {});
@@ -592,7 +592,7 @@ export function finish(run: Run, state: Run["state"], res: any, error?: string) 
     run.settleCompletion?.(state === "done", text);
     return;
   }
-  emit(out(run, "workflow-bg-result", text, { file: run.file, state }));
+  emit(out(run, "pi-workflow-bg-result", text, { file: run.file, state }));
 }
 
 export function queueAgentNotice(run: Run, e: { label: string; phase?: string; result: unknown; error?: string }) {
@@ -613,7 +613,7 @@ export function flushAgentNotices(run: Run) {
   if (run.pendingEnds.length === 0) return;
   const items = run.pendingEnds.splice(0);
   const tail = run.state === "running" ? "\n\nThe run continues; act on these results now if useful. The final run result arrives separately." : "";
-  emit(out(run, "workflow-bg-agent", `Workflow ${run.name} [${run.id}]: ${items.length} sub-agent(s) finished · ${summary(run)}\n\n${items.join("\n\n")}${tail}`));
+  emit(out(run, "pi-workflow-bg-agent", `Workflow ${run.name} [${run.id}]: ${items.length} sub-agent(s) finished · ${summary(run)}\n\n${items.join("\n\n")}${tail}`));
 }
 
 /** Periodic mandatory check-in: fires every checkinMs while the run is running; the SAME timer
@@ -631,7 +631,7 @@ export function armCheckin(run: Run) {
     run.checkinCount = (run.checkinCount ?? 0) + 1;
     const elapsed = Date.now() - run.startedAt;
     const factor = (elapsed / run.checkinMs).toFixed(1);
-    emit(out(run, "workflow-bg-checkin",
+    emit(out(run, "pi-workflow-bg-checkin",
       `Workflow deadline: ${run.name} [${run.id}] is still running after ${ago(elapsed)} ` +
         `(${factor}× your ${ago(run.checkinMs)} deadline, i.e. your expected duration).\n${describe(run)}\n\n` +
         `Check-in ${run.checkinCount} (every ${ago(run.checkinMs)} while this run continues; ` +

@@ -1,4 +1,4 @@
-// workflow-bg deadline: check-in interval validation (contract: periodic + mandatory).
+// pi-workflow-bg deadline: check-in interval validation (contract: periodic + mandatory).
 //
 // Single source of truth for the 30..3000 s interval: index.ts calls
 // checkinSecondsError for workflow_bg (background and wait paths) and

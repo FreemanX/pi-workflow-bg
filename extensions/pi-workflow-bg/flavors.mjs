@@ -1,4 +1,4 @@
-// workflow-bg flavors: model + thinking level per step.
+// pi-workflow-bg flavors: model + thinking level per step.
 //
 // Single logic source for flavor resolution: the engine resolves ALL steps once at launch
 // (index.ts) from args.flavor + args.models + the table at <agentDir>/workflows/flavors.json,

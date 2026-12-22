@@ -1,4 +1,4 @@
-// workflow-bg context: per-agent context-window usage (percent + window size) and the
+// pi-workflow-bg context: per-agent context-window usage (percent + window size) and the
 // check-in countdown. Pure helpers shared by the runner (parsing), the engine (describe,
 // record) and the panel (cells, header countdown).
 //

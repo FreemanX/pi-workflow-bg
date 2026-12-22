@@ -1,103 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-label="workflow-bg architecture diagram">
-  <rect x="0" y="0" width="1120" height="680" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="pi-workflow-bg architecture diagram">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
     <style>
-      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
-      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
-      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13px; fill: #334155; }
-      .small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #475569; }
-      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
-      .edge { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
-      .header { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+      .h1 { font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .title { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 13px; fill: #334155; }
+      .ui { font-size: 12.5px; fill: #334155; }
+      .small { font-size: 11.5px; fill: #475569; }
+      .tag { font-size: 11.5px; fill: #334155; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .mono11 { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #334155; }
     </style>
   </defs>
-
-  <text x="30" y="44" class="header">workflow-bg architecture</text>
-  <text x="30" y="68" class="sub">Pi extension: tools and UI in the main session; runs live in the engine hub; agents run as child pi processes.</text>
-
-  <!-- Column 1: main session -->
-  <rect x="30" y="100" width="280" height="270" class="box" fill="#eef2ff"/>
-  <text x="46" y="130" class="title">Main Pi session (TUI)</text>
-  <text x="46" y="158" class="small">tools: workflow_bg</text>
-  <text x="46" y="178" class="small">       workflow_bg_status</text>
-  <text x="46" y="198" class="small">       workflow_bg_checkin</text>
-  <text x="46" y="218" class="small">       workflow_bg_cancel</text>
-  <text x="46" y="246" class="small">commands:</text>
-  <text x="46" y="266" class="small">  /wfbg, /wfbg-usage</text>
-  <text x="46" y="286" class="small">  /wfbg-templates, /wfbg-template</text>
-  <text x="46" y="316" class="small">hooks: session_start,</text>
-  <text x="46" y="336" class="small">  tool_call, resources_discover</text>
-  <text x="46" y="356" class="label">follow-up results arrive here</text>
-
-  <!-- Column 2: extension core -->
-  <rect x="380" y="100" width="340" height="430" class="box" fill="#f0fdf4"/>
-  <text x="400" y="130" class="title">extensions/workflow-bg</text>
-
-  <rect x="400" y="150" width="300" height="80" class="box" fill="#ffffff"/>
-  <text x="414" y="176" class="small">index.ts   tools, commands, hooks</text>
-  <text x="414" y="196" class="small">engine.ts  process-wide Hub</text>
-  <text x="414" y="216" class="small">panel.ts   live progress widget</text>
-
-  <rect x="400" y="250" width="300" height="106" class="box" fill="#ffffff"/>
-  <text x="414" y="276" class="small">roles.ts    &lt;agentDir&gt;/subagents/*.md</text>
-  <text x="414" y="296" class="small">templates.ts &lt;agentDir&gt;/workflows/*.js</text>
-  <text x="414" y="316" class="small">flavors.mjs flavors.json + args</text>
-  <text x="414" y="336" class="small">allowlist.ts children.json filter</text>
-
-  <rect x="400" y="376" width="300" height="136" class="box" fill="#ffffff"/>
-  <text x="414" y="402" class="small">runner.ts  ChildRunner</text>
-  <text x="414" y="422" class="small">- role / sessionKey envelope</text>
-  <text x="414" y="442" class="small">- --no-extensions + allowlist</text>
-  <text x="414" y="462" class="small">- session key locks</text>
-  <text x="414" y="482" class="small">- child-runtime.ts orphan guard</text>
-  <text x="414" y="502" class="small">- usage + context markers</text>
-
-  <!-- Column 3: runtime -->
-  <rect x="790" y="100" width="300" height="196" class="box" fill="#fff7ed"/>
-  <text x="806" y="130" class="title">runtime/ (vendored)</text>
-  <text x="806" y="158" class="small">workflow.ts  VM script engine</text>
-  <text x="806" y="178" class="small">meta-parser.ts  meta check</text>
-  <text x="806" y="198" class="small">rpc-agent.ts  spawn + RPC</text>
-  <text x="806" y="218" class="small">structured-output.ts  schema</text>
-  <text x="806" y="238" class="small">agent.ts  agent runner</text>
-  <text x="806" y="264" class="label">adapted from pi-dynamic-workflows</text>
-  <text x="806" y="282" class="label">(MIT, runtime/LICENSE)</text>
-
-  <!-- Column 3: children -->
-  <rect x="790" y="336" width="300" height="194" class="box" fill="#fef2f2"/>
-  <text x="806" y="366" class="title">Child agents</text>
-  <text x="806" y="394" class="small">pi --mode rpc --no-session</text>
-  <text x="806" y="414" class="small">PI_CHILD_AGENT=1</text>
-  <text x="806" y="434" class="small">--no-extensions -e &lt;allowed&gt;</text>
-  <text x="806" y="454" class="small">-e child-runtime.ts</text>
-  <text x="806" y="474" class="small">--append-system-prompt role body</text>
-  <text x="806" y="500" class="label">never load workflow-bg, so they</text>
-  <text x="806" y="518" class="label">cannot start nested workflows</text>
-
-  <!-- Bottom: outputs -->
-  <rect x="380" y="566" width="710" height="98" class="box" fill="#f8fafc"/>
-  <text x="400" y="594" class="title">Run lifecycle</text>
-  <text x="400" y="618" class="small">max 8 concurrent runs by default (PI_WORKFLOW_BG_MAX_RUNS)</text>
-  <text x="400" y="636" class="small">check-in 30..3000 s | record: ~/.cache/workflow-bg/&lt;runId&gt;.json</text>
-  <text x="400" y="654" class="small">runs survive /reload and session switches | quitting pi cancels running runs</text>
-
-  <!-- Edges -->
-  <line x1="310" y1="190" x2="376" y2="190" class="edge"/>
-  <text x="314" y="180" class="label">call / follow-up</text>
-  <line x1="550" y1="230" x2="550" y2="248" class="edge"/>
-  <text x="560" y="244" class="label">load config</text>
-  <line x1="550" y1="356" x2="550" y2="374" class="edge"/>
-  <text x="560" y="370" class="label">startRun / spawn</text>
-  <line x1="720" y1="430" x2="786" y2="230" class="edge"/>
-  <text x="760" y="322" class="label">runWorkflow</text>
-  <line x1="940" y1="296" x2="940" y2="332" class="edge"/>
-  <text x="950" y="320" class="label">spawn per agent</text>
-  <line x1="790" y1="430" x2="724" y2="474" class="edge"/>
-  <text x="724" y="488" class="label">progress /</text>
-  <text x="724" y="502" class="label">result</text>
-  <line x1="550" y1="512" x2="550" y2="562" class="edge"/>
+  <rect x="0" y="0" width="1200" height="900" fill="#ffffff"/>
+  <text x="28" y="46" class="h1">pi-workflow-bg architecture</text>
+  <text x="28" y="70" class="sub">A Pi extension: the session stays responsive, the engine hub owns run state, every agent is its own pi process.</text>
+  <text x="28" y="90" class="sub" fill="#64748b">Solid arrows = calls. Dashed arrows = results and telemetry. Dashed outline = separate OS processes.</text>
+  <rect x="24" y="108" width="250" height="496" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="42" y="138" class="title">Pi session</text>
+  <text x="42" y="158" class="small">main process - TUI, RPC or print</text>
+  <text x="42" y="186" class="small" fill="#4f46e5">4 tools</text>
+  <rect x="42" y="196" width="93.7" height="26" rx="13" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="52" y="212.96" class="mono11">workflow_bg</text>
+  <rect x="42" y="227" width="140.6" height="26" rx="13" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="52" y="243.96" class="mono11">workflow_bg_status</text>
+  <rect x="42" y="258" width="147.3" height="26" rx="13" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="52" y="274.96" class="mono11">workflow_bg_checkin</text>
+  <rect x="42" y="289" width="140.6" height="26" rx="13" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="52" y="305.96" class="mono11">workflow_bg_cancel</text>
+  <text x="42" y="339" class="small" fill="#4f46e5">live panel (widget)</text>
+  <rect x="42" y="349" width="214" height="124" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.3"/>
+  <rect x="43" y="350" width="4" height="122" fill="#4f46e5"/>
+  <text x="56" y="373" class="mono11">&gt; research_fanout [98409abf]</text>
+  <circle cx="60" cy="395" r="3.5" fill="#059669"/>
+  <text x="72" y="399" class="mono11">research 1</text>
+  <text x="238" y="399" class="mono11" text-anchor="end">4s</text>
+  <circle cx="60" cy="417" r="3.5" fill="#059669"/>
+  <text x="72" y="421" class="mono11">research 2</text>
+  <text x="238" y="421" class="mono11" text-anchor="end">4s</text>
+  <line x1="54" y1="435" x2="244" y2="435" stroke="#e2e8f0" stroke-width="1" fill="none"/>
+  <text x="56" y="455" class="mono11" fill="#94a3b8">/wfbg - status for logs</text>
+  <text x="42" y="499" class="small" fill="#4f46e5">commands</text>
+  <text x="42" y="519" class="mono11">/wfbg  /wfbg-templates</text>
+  <text x="42" y="537" class="mono11">/wfbg-template  /wfbg-usage</text>
+  <text x="42" y="588" class="small" fill="#64748b">follow-up results land here</text>
+  <rect x="362" y="108" width="270" height="496" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="380" y="138" class="title">Engine hub</text>
+  <text x="380" y="158" class="small">process-wide state (Symbol.for key)</text>
+  <text x="380" y="176" class="small">survives /reload, /new, /resume</text>
+  <ellipse cx="497" cy="208" rx="117" ry="16" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <path d="M 380 208 L 380 326 A 117 16 0 0 0 614 326 L 614 208 Z" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <path d="M 380 208 A 117 16 0 0 0 614 208" fill="none" stroke="#059669" stroke-width="1.6"/>
+  <text x="394" y="236" class="mono">hub.runs</text>
+  <text x="394" y="254" class="small" fill="#065f46">run slots (8 by default)</text>
+  <rect x="394" y="266" width="45.5" height="20" rx="5" fill="#10b981" stroke="#10b981" stroke-width="1.2"/>
+  <text x="416.75" y="280" class="mono11" fill="#ffffff" text-anchor="middle">run 1</text>
+  <rect x="447.5" y="266" width="45.5" height="20" rx="5" fill="#10b981" stroke="#10b981" stroke-width="1.2"/>
+  <text x="470.25" y="280" class="mono11" fill="#ffffff" text-anchor="middle">run 2</text>
+  <rect x="501" y="266" width="45.5" height="20" rx="5" fill="#10b981" stroke="#10b981" stroke-width="1.2"/>
+  <text x="523.75" y="280" class="mono11" fill="#ffffff" text-anchor="middle">run 3</text>
+  <rect x="554.5" y="266" width="45.5" height="20" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <rect x="394" y="294" width="45.5" height="20" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <rect x="447.5" y="294" width="45.5" height="20" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <rect x="501" y="294" width="45.5" height="20" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <rect x="554.5" y="294" width="45.5" height="20" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="394" y="330" class="mono11" fill="#047857">PI_WORKFLOW_BG_MAX_RUNS</text>
+  <path d="M 386 362 A 14 14 0 1 1 414 362" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <text x="424" y="366" class="small" fill="#065f46">state survives /reload</text>
+  <text x="380" y="396" class="small" fill="#059669">startRun()</text>
+  <rect x="380" y="404" width="71.3333" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="415.667" y="424" class="mono11" text-anchor="middle">validate</text>
+  <line x1="453.333" y1="419" x2="459.333" y2="419" stroke="#6ee7b7" stroke-width="1.4" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="461.333" y="404" width="71.3333" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="497" y="424" class="mono11" text-anchor="middle">cap check</text>
+  <line x1="534.667" y1="419" x2="540.667" y2="419" stroke="#6ee7b7" stroke-width="1.4" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="542.667" y="404" width="71.3333" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="578.333" y="424" class="mono11" text-anchor="middle">register</text>
+  <rect x="380" y="444" width="234" height="56" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="394" y="464" class="small" fill="#065f46">run record -&gt; JSON</text>
+  <text x="394" y="480" class="mono11">~/.cache/pi-workflow-bg/</text>
+  <text x="394" y="494" class="mono11">&lt;runId&gt;.json</text>
+  <rect x="380" y="510" width="234" height="42" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="394" y="530" class="small" fill="#065f46">check-in timer</text>
+  <text x="394" y="547" class="mono11">every 30..3000 s</text>
+  <rect x="720" y="108" width="456" height="190" rx="14" fill="#fff7ed" stroke="#d97706" stroke-width="1.8"/>
+  <text x="738" y="138" class="title">Script runtime - sandboxed VM</text>
+  <text x="738" y="158" class="small">one script per run, compiled before any agent spawns</text>
+  <text x="738" y="182" class="small" fill="#d97706">globals</text>
+  <rect x="738" y="190" width="64.9" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="747" y="206.96" class="mono11">agent()</text>
+  <rect x="810.9" y="190" width="85" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="819.9" y="206.96" class="mono11">parallel()</text>
+  <rect x="903.9" y="190" width="85" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="912.9" y="206.96" class="mono11">pipeline()</text>
+  <rect x="996.9" y="190" width="64.9" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="1005.9" y="206.96" class="mono11">phase()</text>
+  <rect x="1069.8" y="190" width="51.5" height="26" rx="13" fill="#ffffff" stroke="#fed7aa" stroke-width="1.2"/>
+  <text x="1078.8" y="206.96" class="mono11">log()</text>
+  <text x="738" y="234" class="mono11" fill="#92400e">args  cwd  pick()  runKey()  flavorInfo  console</text>
+  <text x="738" y="258" class="small" fill="#9a3412">deterministic: no imports, no fs, no clock, no randomness</text>
+  <rect x="738" y="268" width="420" height="24" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="750" y="285" class="mono11" fill="#92400e">concurrency: 1..16 agents in parallel per run (default 4)</text>
+  <rect x="720" y="328" width="456" height="276" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <text x="738" y="358" class="title">Child agents - separate OS processes</text>
+  <text x="738" y="378" class="mono11" fill="#991b1b">pi --mode rpc --no-session  -  PI_CHILD_AGENT=1</text>
+  <text x="738" y="396" class="small">streams progress, usage and context markers to the engine</text>
+  <rect x="738" y="406" width="203" height="72" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <circle cx="754" cy="426" r="4.5" fill="#dc2626"/>
+  <text x="768" y="430" class="mono">agent 1</text>
+  <text x="754" y="450" class="small">role + sessionKey envelope</text>
+  <text x="754" y="468" class="small" fill="#b91c1c">allowlist + child-runtime</text>
+  <rect x="955" y="406" width="203" height="72" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <circle cx="971" cy="426" r="4.5" fill="#dc2626"/>
+  <text x="985" y="430" class="mono">agent 2</text>
+  <text x="971" y="450" class="small">role + sessionKey envelope</text>
+  <text x="971" y="468" class="small" fill="#b91c1c">allowlist + child-runtime</text>
+  <rect x="738" y="486" width="203" height="72" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <circle cx="754" cy="506" r="4.5" fill="#dc2626"/>
+  <text x="768" y="510" class="mono">agent 3</text>
+  <text x="754" y="530" class="small">role + sessionKey envelope</text>
+  <text x="754" y="548" class="small" fill="#b91c1c">allowlist + child-runtime</text>
+  <rect x="955" y="486" width="203" height="72" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <circle cx="971" cy="506" r="4.5" fill="#dc2626"/>
+  <text x="985" y="510" class="mono">agent 4</text>
+  <text x="971" y="530" class="small">role + sessionKey envelope</text>
+  <text x="971" y="548" class="small" fill="#b91c1c">allowlist + child-runtime</text>
+  <rect x="738" y="566" width="420" height="26" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="750" y="584" class="mono11" fill="#991b1b">no workflow_bg inside a child: nesting is impossible</text>
+  <line x1="276" y1="240" x2="356" y2="240" stroke="#4f46e5" stroke-width="2" fill="none" marker-end="url(#arrowIndigo)"/>
+  <text x="318" y="230" class="tag" fill="#4f46e5" text-anchor="middle">workflow_bg()</text>
+  <line x1="636" y1="578" x2="278" y2="578" stroke="#4f46e5" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-end="url(#arrowIndigo)"/>
+  <text x="318" y="570" class="tag" fill="#4f46e5" text-anchor="middle">result</text>
+  <line x1="636" y1="230" x2="714" y2="230" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="676" y="222" class="tag" fill="#059669" text-anchor="middle">runWorkflow</text>
+  <line x1="930" y1="300" x2="930" y2="322" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+  <text x="944" y="318" class="tag" fill="#d97706">spawn per agent()</text>
+  <path d="M 720 340 L 676 340 L 676 578 L 636 578" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="668" y="460" class="tag" fill="#64748b" text-anchor="middle" transform="rotate(-90 668 460)">telemetry</text>
+  <rect x="24" y="628" width="1152" height="168" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="42" y="658" class="title">Run lifecycle</text>
+  <text x="42" y="678" class="small">background by default: the call returns at once, the result arrives as a follow-up</text>
+  <line x1="64" y1="732" x2="1136" y2="732" stroke="#94a3b8" stroke-width="2" fill="none"/>
+  <circle cx="120" cy="732" r="6" fill="#ffffff"/>
+  <circle cx="120" cy="732" r="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="120" y="718" class="small" fill="#065f46" text-anchor="middle">startRun</text>
+  <circle cx="360" cy="732" r="6" fill="#ffffff"/>
+  <circle cx="360" cy="732" r="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="360" y="718" class="small" fill="#065f46" text-anchor="middle">check-in</text>
+  <circle cx="550" cy="732" r="6" fill="#ffffff"/>
+  <circle cx="550" cy="732" r="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="550" y="718" class="small" fill="#065f46" text-anchor="middle">check-in</text>
+  <circle cx="740" cy="732" r="6" fill="#ffffff"/>
+  <circle cx="740" cy="732" r="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="740" y="718" class="small" fill="#065f46" text-anchor="middle">check-in</text>
+  <circle cx="930" cy="732" r="6" fill="#ffffff"/>
+  <circle cx="930" cy="732" r="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="930" y="718" class="small" fill="#065f46" text-anchor="middle">finish</text>
+  <text x="360" y="758" class="mono11" fill="#94a3b8" text-anchor="middle">30..3000 s</text>
+  <text x="550" y="758" class="mono11" fill="#94a3b8" text-anchor="middle">30..3000 s</text>
+  <text x="740" y="758" class="mono11" fill="#94a3b8" text-anchor="middle">30..3000 s</text>
+  <line x1="120" y1="776" x2="930" y2="776" stroke="#c7d2fe" stroke-width="1.4" fill="none"/>
+  <text x="120" y="794" class="small" fill="#4f46e5">wait: true blocks up to the first interval, then the run continues in the background</text>
+  <rect x="1010" y="698" width="150" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1022" y="718" class="small" fill="#475569">run record</text>
+  <text x="1022" y="736" class="mono11">cache/&lt;runId&gt;.json</text>
+  <line x1="938" y1="732" x2="1006" y2="732" stroke="#94a3b8" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+  <rect x="40" y="812" width="12" height="12" rx="3" fill="#4f46e5"/>
+  <text x="58" y="822" class="small">Pi session</text>
+  <rect x="133.5" y="812" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="151.5" y="822" class="small">engine hub</text>
+  <rect x="227" y="812" width="12" height="12" rx="3" fill="#d97706"/>
+  <text x="245" y="822" class="small">VM runtime</text>
+  <rect x="320.5" y="812" width="12" height="12" rx="3" fill="#dc2626"/>
+  <text x="338.5" y="822" class="small">child process</text>
+  <line x1="560" y1="818" x2="592" y2="818" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="600" y="822" class="small">call</text>
+  <line x1="660" y1="818" x2="692" y2="818" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="700" y="822" class="small">result / telemetry</text>
+  <rect x="900" y="810" width="16" height="16" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="924" y="822" class="small">process boundary</text>
+  <text x="28" y="872" class="small" fill="#94a3b8">Runtime adapted from pi-dynamic-workflows (MIT, runtime/LICENSE). Record and sessions: cache/&lt;runId&gt;.json</text>
 </svg>

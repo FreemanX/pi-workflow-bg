@@ -1,5 +1,5 @@
 {
-  "name": "workflow-bg",
+  "name": "pi-workflow-bg",
   "version": "1.0.0",
   "description": "Background workflow engine.",
   "type": "module",
@@ -15,14 +15,14 @@
   "author": "FreemanX",
   "repository": {
     "type": "git",
-    "url": "https://github.com/FreemanX/workflow-bg.git"
+    "url": "https://github.com/FreemanX/pi-workflow-bg.git"
   },
-  "homepage": "https://github.com/FreemanX/workflow-bg#readme",
+  "homepage": "https://github.com/FreemanX/pi-workflow-bg#readme",
   "bugs": {
-    "url": "https://github.com/FreemanX/workflow-bg/issues"
+    "url": "https://github.com/FreemanX/pi-workflow-bg/issues"
   },
   "scripts": {
-    "test": "node extensions/workflow-bg/allowlist.test.ts && node extensions/workflow-bg/flavors.test.mjs && node extensions/workflow-bg/runtime/meta-parser.test.ts && node extensions/workflow-bg/limits.test.mjs"
+    "test": "node extensions/pi-workflow-bg/allowlist.test.ts && node extensions/pi-workflow-bg/flavors.test.mjs && node extensions/pi-workflow-bg/runtime/meta-parser.test.ts && node extensions/pi-workflow-bg/limits.test.mjs"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
@@ -30,15 +30,15 @@
     "typebox": "*"
   },
   "files": [
-    "extensions/workflow-bg",
+    "extensions/pi-workflow-bg",
     "workflows/",
-    "!extensions/workflow-bg/*.test.*",
-    "!extensions/workflow-bg/runtime/*.test.*",
+    "!extensions/pi-workflow-bg/*.test.*",
+    "!extensions/pi-workflow-bg/runtime/*.test.*",
     "docs/"
   ],
   "pi": {
     "extensions": [
-      "./extensions/workflow-bg/index.ts"
+      "./extensions/pi-workflow-bg/index.ts"
     ]
   }
 }

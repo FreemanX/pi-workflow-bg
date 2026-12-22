@@ -1,4 +1,4 @@
-// workflow-bg panel: renderPanel(width, theme, ctx), a pure function of hub state plus the display parameters
+// pi-workflow-bg panel: renderPanel(width, theme, ctx), a pure function of hub state plus the display parameters
 // it needs (expanded flag, session id, ui cwd) that draws the live per-run/per-agent progress box above the editor.
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import { contextLevel, fmtContext, msUntilCheckin } from "./context.mjs";

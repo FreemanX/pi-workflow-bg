@@ -148,7 +148,6 @@ workflow_bg({
   },
   cwd: "/repo",
   checkin_seconds: 300,
-  notify: "agent",
 })
 ```
 
